@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitted Threads</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: #f9f5f0;
+color: #333;
+}
+header {
+background-color: #4a3f35;
+color: #fff;
+text-align: center;
+padding: 2rem 1rem;
+}
+header h1 {
+margin: 0;
+font-size: 2.5rem;
+}
+header p {
+margin: 0.5rem 0 0;
+}
+main {
+padding: 2rem 1rem;
+text-align: center;
+}
+button {
+background-color: #d4a373;
+color: white;
+border: none;
+padding: 1rem 2rem;
+font-size: 1.2rem;
+border-radius: 5px;
+cursor: pointer;
+margin-top: 1rem;
+}
+button:hover {
+background-color: #c58f61;
+}
+section {
+margin-top: 3rem;
+}
+footer {
+background-color: #4a3f35;
+color: #fff;
+text-align: center;
+padding: 2rem 1rem;
+margin-top: 3rem;
+}
+footer a {
+color: #fff;
+margin: 0 0.5rem;
+text-decoration: none;
+}
+footer a:hover {
+text-decoration: underline;
+}
+#status {
+margin-top: 15px;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Fitted Threads</h1>
+<p>Your AI-powered virtual fitting room</p>
+</header>
+
+<main>
+<h2>Welcome to the future of fashion shopping</h2>
+<p>Try on outfits virtually with just a photo.</p>
+
+<!-- Hidden file input for mobile camera/gallery -->
+<input type="file" id="upload" accept="image/*" capture="environment" style="display:none;">
+
+<!-- Let's Get Started button -->
+<button id="startButton">Let’s Get Started</button>
+
+<p id="status"></p>
+
+<!-- How to Use Section -->
+<section>
+<h3>How to Use</h3>
+<p>1. Click “Let’s Get Started”</p>
+<p>2. Take a photo or upload an image</p>
+<p>3. See the AI-generated try-on result</p>
+</section>
+
+<!-- Key Features Section -->
+<section>
+<h3>Key Features</h3>
+<p>✔ Realistic AI outfit try-ons</p>
+<p>✔ Works on any device</p>
+<p>✔ Fast and easy to use</p>
+</section>
+</main>
+
+<footer>
+<div>
+<strong>Follow Us:</strong>
+<a href="https://facebook.com" target="_blank">Facebook</a> |
+<a href="https://instagram.com" target="_blank">Instagram</a> |
+<a href="https://twitter.com" target="_blank">Twitter</a>
+</div>
+<div style="margin-top:10px;">
+<a href="#">Privacy Policy</a> |
+<a href="#">Terms of Service</a> |
+<a href="#">About Us</a> |
+<a href="#">Contact</a>
+</div>
+</footer>
+
+<script>
+// Cloudinary details
+const cloudName = 'dfb3mdiaa';
+const unsignedUploadPreset = 'FittedThreads';
+
+// Glide result page
+const glideResultPage = 'https://fitted-threads-ttaq.glide.page/dl/38e592';
+
+const uploadInput = document.getElementById('upload');
+const startButton = document.getElementById('startButton');
+const status = document.getElementById('status');
+
+// Open camera/gallery when button is clicked
+startButton.addEventListener('click', () => {
+uploadInput.click();
+});
+
+// Upload to Cloudinary and redirect
+uploadInput.addEventListener('change', async () => {
+const file = uploadInput.files[0];
+if (!file) return;
+
+status.innerText = 'Uploading... Please wait.';
+
+try {
+const formData = new FormData();
+formData.append('file', file);
+formData.append('upload_preset', unsignedUploadPreset);
+
+const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
+method: 'POST',
+body: formData
+});
+
+const data = await response.json();
+console.log(data);
+
+if (data.secure_url) {
+status.innerHTML = `✅ Uploaded! Redirecting...`;
+window.location.href = `${glideResultPage}?image=${encodeURIComponent(data.secure_url)}`;
+} else {
+status.innerText = '❌ Upload failed. Check console for details.';
+}
+} catch (error) {
+console.error(error);
+status.innerText = '❌ Error uploading image.';
+}
+});
+</script>
+
+</body>
+</html>
